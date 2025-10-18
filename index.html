@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pod ou Prejuízo? — Conscientização Escolar</title>
+  <meta name="description" content="Site educativo e interativo sobre o impacto do uso de pods (cigarros eletrônicos) nas escolas."/>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" xintegrity="sha512-xh6O/KKt1hPo_LNhFvrskeU1z8s/yE/1AbULqY/fF/f2e5XQ5O8ms5a3E2Q3dF2k9C8e7R5j0k9/Jz9z0/==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root{
+      --bg:#0b0f14; --card:#0f1720; --muted:#9aa6b2; --accent: #7c3aed; --accent-2:#06b6d4; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --maxw:1100px; --glass-2: rgba(255,255,255,0.02);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#04060a 0%, #07101a 100%);color:#e6eef6; scroll-behavior: smooth;}
+    .container{max-width:var(--maxw);margin:28px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#021024}
+    h1{margin:0;font-size:20px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:12px}
+
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:20px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(2,6,23,0.6);}
+    .hero-left h2{font-size:26px;margin:0 0 8px}
+    .lead{color:var(--muted);margin-bottom:12px}
+    .cta-row{display:flex;gap:10px;margin-top:14px}
+    .btn{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#fff;font-weight:700;cursor:pointer}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{background:var(--glass);padding:12px;border-radius:10px;flex:1;text-align:center}
+    .stat strong{display:block;font-size:18px}
+
+    /* sections */
+    section{margin-top:20px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .risk-list{display:flex;flex-direction:column;gap:10px}
+
+    /* Mitos Card */
+    .mito-card { cursor: pointer; }
+    .verdade {
+        display: none;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px dashed var(--accent-2);
+        color: var(--accent-2);
+    }
+
+    /* Simulator */
+    .sim-row{display:flex;gap:12px}
+    .input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    /* Quiz */
+    .quiz-question{font-weight:700;margin-bottom:8px}
+    .options{display:flex;flex-direction:column;gap:8px}
+    .option{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .option.correct{border-color:rgba(34,197,94,0.9);background:rgba(34,197,94,0.06)}
+    .option.wrong{border-color:rgba(239,68,68,0.9);background:rgba(239,68,68,0.06)}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px;padding:12px;text-align:center}
+
+    /* responsive */
+    @media(max-width:900px){.hero{grid-template-columns:1fr} .grid-3{grid-template-columns:1fr}.container{padding:14px}}
+    
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding-bottom: 20px;
+      }
+      nav {
+        margin-top: 16px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      nav a { margin: 0 8px; }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .sim-row {
+        flex-direction: column;
+      }
+      .sim-row > div {
+        width: 100% !important;
+      }
+      h1 { font-size: 18px; }
+      .hero-left h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1>Pod ou Prejuízo?</h1>
+          <div style="color:var(--muted);font-size:13px">Conscientização e ferramentas interativas</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#risks">Riscos</a>
+        <a href="#myths">Mitos</a>
+        <a href="#simulator">Simulador</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#challenge">Desafio</a>
+        <a href="#about">Sobre</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card hero-left">
+          <h2>O impacto do uso de pods nas escolas</h2>
+          <p class="lead">Um projeto estudantil com ferramentas para conscientizar, calcular impacto pessoal e desafiar estudantes a reduzir o consumo.</p>
+          <div class="cta-row">
+            <button class="btn" id="start-quiz">Fazer o Quiz</button>
+            <button class="btn btn-ghost" id="open-sim">Abrir Simulador</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><small>Perguntas no Quiz</small><strong id="total-questions">7</strong></div>
+            <div class="stat"><small>Desafio 7 dias</small><strong id="challenge-status">Ativo</strong></div>
+            <div class="stat"><small>Progresso Salvo</small><strong>No Navegador</strong></div>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">Dica: abra no celular para usar em sala (design responsivo).</div>
+        </div>
+
+        <aside class="card">
+          <h3 style="margin-top:0">Resumo rápido</h3>
+          <p class="lead" style="font-size:14px">Pods são dispositivos para inalar vapores que frequentemente contêm nicotina, flavorizantes e outras substâncias. Mesmo usados ocasionalmente, podem causar dependência em jovens.</p>
+
+          <div style="margin-top:12px">
+            <button class="btn" id="start-challenge">Começar Desafio 7 dias</button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="risks" class="card">
+        <h2>Riscos e Consequências Comprovadas</h2>
+        <div class="grid-3" style="margin-top:8px">
+          <div>
+            <h4><i class="fa-solid fa-lungs-virus"></i> Saúde</h4>
+            <div class="risk-list">
+              <div>• <strong>Dependência Rápida:</strong> A nicotina afeta o cérebro em desenvolvimento (que se forma até os 25 anos), causando vício e problemas de atenção.</div>
+              <div>• <strong>Danos Pulmonares (EVALI):</strong> Os químicos aquecidos geram compostos tóxicos que causam lesões graves, falta de ar e inflamação.</div>
+              <div>• <strong>Metais Pesados:</strong> O vapor contém partículas de níquel, estanho e chumbo, que são inaladas e se acumulam no corpo.</div>
+            </div>
+          </div>
+          <div>
+            <h4><i class="fa-solid fa-users"></i> Social</h4>
+            <div class="risk-list">
+              <div>• <strong>Normalização do Vício:</strong> O uso em grupo cria uma falsa sensação de que é algo "normal" e sem consequências.</div>
+              <div>• <strong>Isolamento:</strong> A necessidade de usar o pod pode afastar o jovem de atividades em família e de amigos que não usam.</div>
+              <div>• <strong>Conflitos:</strong> Leva a problemas disciplinares na escola e discussões com os pais.</div>
+            </div>
+          </div>
+          <div>
+            <h4><i class="fa-solid fa-sack-xmark"></i> Financeiro</h4>
+            <div class="risk-list">
+              <div>• <strong>Custo Constante:</strong> O gasto com pods e refis se acumula e consome dinheiro que poderia ser usado para lazer, estudos ou economias.</div>
+              <div>• <strong>Sustentando um Vício:</strong> O dinheiro gasto não traz retorno, apenas alimenta a dependência química.</div>
+              <div>• <strong>Custos Futuros:</strong> Possíveis gastos com saúde para tratar problemas causados pelo uso contínuo.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px;color:var(--muted);font-size:13px">Fontes recomendadas para citação no TCA: INCA, ANVISA, OMS.</div>
+      </section>
+      
+      <section id="myths" class="card">
+          <h2>Mitos vs. Verdades (Clique para revelar)</h2>
+          <div class="grid-3" style="margin-top:8px">
+              <div class="card mito-card" onclick="toggleVerdade(this)">
+                  <p><strong>MITO:</strong> "É só vapor de água com sabor, não faz mal."</p>
+                  <div class="verdade">
+                      <p><strong>VERDADE:</strong> Falso. É um aerossol com nicotina, metais pesados e químicos que causam câncer. Não é água.</p>
+                  </div>
+              </div>
+              <div class="card mito-card" onclick="toggleVerdade(this)">
+                  <p><strong>MITO:</strong> "É melhor que cigarro, então é seguro."</p>
+                  <div class="verdade">
+                      <p><strong>VERDADE:</strong> "Menos pior" não significa seguro. Pods têm doses altíssimas de nicotina, viciando muito mais rápido, e causam doenças específicas como a EVALI.</p>
+                  </div>
+              </div>
+              <div class="card mito-card" onclick="toggleVerdade(this)">
+                  <p><strong>MITO:</strong> "Eu paro quando quiser, não vicia tanto assim."</p>
+                  <div class="verdade">
+                      <p><strong>VERDADE:</strong> A nicotina é uma das drogas mais viciantes que existem. Achar que tem controle é o primeiro passo para perder o controle para o vício.</p>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <section id="simulator" class="card">
+        <h2>Simulador de Impacto Pessoal</h2>
+        <p class="lead">Preencha quantos pods (ou refis) você usa por semana e o custo. Veja o gasto anual e compare o que você poderia comprar.</p>
+
+        <div class="sim-row" style="margin-top:10px">
+          <div style="flex:1">
+            <label>Pods/refis por semana</label>
+            <input id="sessions-week" class="input" type="number" min="0" value="3">
+          </div>
+          <div style="width:170px">
+            <label>Preço por unidade (R$)</label>
+            <input id="price-per" class="input" type="number" min="0" step="0.01" value="30.00">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button class="btn" id="calc-sim">Calcular Impacto</button>
+        </div>
+
+        <div id="sim-results" style="margin-top:12px;display:none">
+          <div class="card" style="padding:12px">
+            <div><strong>Gasto anual aproximado:</strong> R$ <span id="yearly-cost">0</span></div>
+            <div style="margin-top:4px; color:var(--muted)">Com esse dinheiro, você poderia comprar: <strong id="alternative-prize" style="color:var(--accent-2)"></strong></div>
+            <div style="margin-top:10px"><canvas id="simChart" height="140"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="card">
+        <h2>Quiz: Teste seus conhecimentos</h2>
+        <div id="quiz-area" style="margin-top:8px">
+          <div id="qBox"></div>
+          <div id="qControls" style="margin-top:12px"></div>
+        </div>
+        <div id="quiz-score" style="margin-top:12px;color:var(--muted)"></div>
+      </section>
+
+      <section id="challenge" class="card">
+        <h2>Desafio 7 dias sem pod</h2>
+        <p class="lead">Aceite o desafio para tentar ficar 7 dias sem usar pods. O progresso é salvo localmente no navegador.</p>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn" id="toggle-challenge">Iniciar/Parar Desafio</button>
+          <div style="flex:1">
+            <div style="height:14px;background:var(--glass);border-radius:8px;overflow:hidden;margin-top:8px; cursor:pointer;" title="Clique para registrar um dia!">
+              <div id="progress-bar" style="height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2))"></div>
+            </div>
+            <div style="margin-top:6px;color:var(--muted);font-size:13px">Dias completados: <span id="days-completed">0</span>/7</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="card">
+        <h2>Sobre o projeto</h2>
+        <p>Projeto criado por estudantes para o TCA. Inclui simulações, quiz e desafio para ajudar a conscientizar a comunidade escolar sobre os riscos do uso de pods.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© Projeto TCA — Pod ou Prejuízo? • Desenvolvido por equipe escolar</div>
+    </footer>
+  </div>
+
+
+  <script>
+    // ----- Mitos e Verdades -----
+    function toggleVerdade(element) {
+        const verdadeDiv = element.querySelector('.verdade');
+        if (verdadeDiv.style.display === 'block') {
+            verdadeDiv.style.display = 'none';
+        } else {
+            verdadeDiv.style.display = 'block';
+        }
+    }
+
+    // ----- Dados do Quiz -----
+    const quizQuestions = [
+      {q: 'A quantidade de nicotina em 1 pod pode ser igual a quantos cigarros?', a: ['1 ou 2', 'Até 5', '20 ou mais'], correct:2},
+      {q: 'Até que idade o cérebro humano se desenvolve, tornando-o vulnerável ao vício?', a: ['18 anos', '21 anos', 'Cerca de 25 anos'], correct:2},
+      {q: 'A sigla da doença pulmonar grave ligada aos vapes é:', a: ['COVID', 'EVALI', 'Asma Induzida'], correct:1},
+      {q: 'A venda de cigarros eletrônicos no Brasil é:', a: ['Liberada em tabacarias', 'Proibida pela ANVISA', 'Permitida para maiores de 18'], correct:1},
+      {q: 'O que o vapor do pod libera no ar que prejudica pessoas ao redor?', a: ['Apenas vapor de água', 'Partículas tóxicas e metais pesados', 'Um cheiro agradável e inofensivo'], correct:1},
+      {q: 'Parar de usar pod pode melhorar o quê?', a: ['Apenas o fôlego', 'Nada, o dano é permanente', 'Foco, humor e economia de dinheiro'], correct:2},
+      {q: 'Se um amigo precisa de ajuda para parar, o que você deve sugerir?', a: ['Deixar pra lá, é escolha dele', 'Conversar com um adulto de confiança', 'Comprar um pod com menos nicotina'], correct:1}
+    ];
+
+    // ----- Quiz Logic -----
+    let currentQ = 0; let score = 0; const totalQ = quizQuestions.length; document.getElementById('total-questions').innerText = totalQ;
+    const qBox = document.getElementById('qBox'); const qControls = document.getElementById('qControls'); const quizScore = document.getElementById('quiz-score');
+
+    function renderQuestion(){
+      const item = quizQuestions[currentQ];
+      qBox.innerHTML = `<div class=\"quiz-question\">Pergunta ${currentQ+1}: ${item.q}</div>`;
+      const opts = document.createElement('div'); opts.className='options';
+      item.a.forEach((opt,i) => {
+        const el = document.createElement('div'); el.className='option'; el.innerText = opt;
+        el.onclick = ()=>{ handleAnswer(i); };
+        opts.appendChild(el);
+      });
+      qBox.appendChild(opts);
+      qControls.innerHTML = `<div style=\"margin-top:10px;color:var(--muted)\">Progresso: ${currentQ+1}/${totalQ}</div>`;
+    }
+
+    function handleAnswer(i){
+      const item = quizQuestions[currentQ];
+      const optionsEls = qBox.querySelectorAll('.option');
+      optionsEls.forEach((el,idx) => {
+        if(idx===item.correct) el.classList.add('correct');
+        if(idx===i && i!==item.correct) el.classList.add('wrong');
+        el.style.pointerEvents='none';
+      });
+      if(i===item.correct) score++;
+      setTimeout(()=>{
+        currentQ++;
+        if(currentQ<totalQ) renderQuestion(); else showScore();
+      }, 1200);
+    }
+
+    function showScore(){
+      qBox.innerHTML = `<div style=\"font-size:18px;font-weight:700\">Você acertou ${score}/${totalQ}!</div><p style="margin-top:8px; color:var(--muted)">Quanto mais você sabe, mais forte você é contra o vício.</p>`;
+      qControls.innerHTML = `<div style=\"margin-top:10px\"><button class=\"btn\" onclick=\"startQuiz()\">Refazer Quiz</button></div>`;
+      localStorage.setItem('pod_quiz_score', JSON.stringify({score, total:totalQ, date: new Date().toISOString()}));
+    }
+
+    function startQuiz(){ currentQ=0; score=0; renderQuestion(); quizScore.innerText=''; }
+    document.getElementById('start-quiz').addEventListener('click', ()=>{ startQuiz(); location.href='#quiz'; });
+
+    // ----- Simulator Logic -----
+    const sessionsWeekEl = document.getElementById('sessions-week');
+    const pricePerEl = document.getElementById('price-per');
+    const simResults = document.getElementById('sim-results');
+    const yearlyCostEl = document.getElementById('yearly-cost');
+    const alternativePrizeEl = document.getElementById('alternative-prize');
+    let simChart;
+
+    function calcSim(){
+      const sessionsWeek = Number(sessionsWeekEl.value) || 0;
+      const pricePer = Number(pricePerEl.value) || 0;
+      const weeklyCost = sessionsWeek * pricePer;
+      const yearlyCost = weeklyCost * 52;
+
+      let prize = "um jogo novo";
+      if (yearlyCost > 1500) prize = "um celular de entrada";
+      if (yearlyCost > 3000) prize = "um console de videogame";
+      if (yearlyCost > 5000) prize = "uma viagem curta";
+      
+      yearlyCostEl.innerText = yearlyCost.toFixed(2);
+      alternativePrizeEl.innerText = prize;
+      simResults.style.display='block';
+
+      const ctx = document.getElementById('simChart').getContext('2d');
+      const labels = ['Gasto Anual com Pod', 'Custo de ' + prize];
+      const data = [yearlyCost, yearlyCost > 1500 ? 3000 : 350];
+      if(simChart) simChart.destroy();
+      simChart = new Chart(ctx, {type:'bar',data:{labels, datasets:[{label:'R$',data, backgroundColor:['rgba(239,68,68,0.6)','rgba(6,182,212,0.6)']}]}, options:{responsive:true,plugins:{legend:{display:false}}}});
+      localStorage.setItem('pod_sim', JSON.stringify({sessionsWeek,pricePer,yearlyCost,ts:new Date().toISOString()}));
+    }
+
+    document.getElementById('calc-sim').addEventListener('click', ()=>{ calcSim(); });
+    (function restoreSim(){
+      const s = localStorage.getItem('pod_sim');
+      if(s){
+        try{ const obj = JSON.parse(s); sessionsWeekEl.value = obj.sessionsWeek; pricePerEl.value = obj.pricePer; calcSim(); }catch(e){}
+      }
+    })();
+
+    // ----- Challenge Logic -----
+    const startChallengeBtn = document.getElementById('toggle-challenge');
+    const progressBar = document.getElementById('progress-bar');
+    const daysCompletedEl = document.getElementById('days-completed');
+
+    function updateChallengeUI(){
+      const s = JSON.parse(localStorage.getItem('pod_challenge') || '{}');
+      const days = s.days || 0; const active = s.active || false;
+      daysCompletedEl.innerText = days;
+      progressBar.style.width = (days/7*100)+'%';
+      document.getElementById('challenge-status').innerText = active? 'Ativo':'Inativo';
+      startChallengeBtn.innerText = active ? 'Parar Desafio' : 'Iniciar Desafio';
+    }
+
+    startChallengeBtn.addEventListener('click', ()=>{
+      const s = JSON.parse(localStorage.getItem('pod_challenge') || '{}');
+      if(!s.active){
+        if (confirm('Iniciar o desafio de 7 dias? Seu progresso será salvo aqui.')) {
+            localStorage.setItem('pod_challenge', JSON.stringify({active:true,days:0,started:new Date().toISOString()}));
+        }
+      } else {
+        if(confirm('Você tem certeza que quer cancelar o desafio? Todo o progresso será perdido.')){ localStorage.removeItem('pod_challenge'); }
+      }
+      updateChallengeUI();
+    });
+
+    function recordDay(){
+      const s = JSON.parse(localStorage.getItem('pod_challenge') || '{}');
+      if(!s.active) {
+          alert('Inicie o desafio primeiro!');
+          return;
+      };
+      let d = s.days || 0; d = Math.min(7, d+1); s.days = d; if(d>=7) s.active=false; localStorage.setItem('pod_challenge', JSON.stringify(s)); updateChallengeUI();
+      if(d<7) alert(`Dia ${d} registrado com sucesso! Continue firme!`);
+      if(d>=7) alert('PARABÉNS! Você completou o desafio de 7 dias. Isso é uma grande vitória! Compartilhe com amigos e professores.');
+    }
+
+    // small helper: click on hero buttons
+    document.getElementById('open-sim').addEventListener('click', ()=>{ location.href='#simulator'; });
+    document.getElementById('start-challenge').addEventListener('click', ()=>{ startChallengeBtn.click(); });
+
+    // quick start: render first quiz question & update challenge
+    startQuiz(); updateChallengeUI();
+    progressBar.parentElement.addEventListener('click', ()=>{ recordDay(); });
+
+  </script>
+</body>
+</html>
+
+
